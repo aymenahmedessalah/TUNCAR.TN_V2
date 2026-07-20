@@ -1,0 +1,466 @@
+/**
+ * @fileoverview TUNCAR.TN Part Browser Styles
+ * 
+ * Dual-mode part browsing: Interactive map + OEM search
+ * 
+ * @version 2.0.0
+ */
+
+/* ==========================================================================
+   Container
+   ========================================================================== */
+
+.pb-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  min-height: 500px;
+}
+
+.pb-no-variant {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.pb-alert {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #f59e0b;
+  padding: 20px 40px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Mode Toggle
+   ========================================================================== */
+
+.pb-mode-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.pb-mode-toggle button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 25px;
+  color: #94a3b8;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pb-mode-toggle button:hover {
+  background: rgba(14, 165, 233, 0.1);
+  border-color: rgba(14, 165, 233, 0.3);
+  color: #e2e8f0;
+}
+
+.pb-mode-toggle button.active {
+  background: rgba(14, 165, 233, 0.2);
+  border-color: var(--cyber-blue, #00f2fe);
+  color: var(--cyber-blue, #00f2fe);
+  box-shadow: 0 0 15px rgba(14, 165, 233, 0.2);
+}
+
+/* ==========================================================================
+   Variant Info Bar
+   ========================================================================== */
+
+.pb-variant-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(11, 19, 41, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin-bottom: 24px;
+}
+
+.pb-variant-name {
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.pb-variant-uuid {
+  color: #64748b;
+  font-family: monospace;
+  font-size: 0.8rem;
+  background: rgba(14, 165, 233, 0.05);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   Interactive Map
+   ========================================================================== */
+
+.pb-map-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.pb-car-silhouette {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(11, 19, 41, 0.4);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pb-car-svg {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+}
+
+.pb-hotspot-group {
+  cursor: pointer;
+}
+
+.pb-hotspot-zone {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pb-hotspot-zone:hover {
+  fill: rgba(14, 165, 233, 0.2) !important;
+  stroke: var(--cyber-blue, #00f2fe) !important;
+  filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.5));
+}
+
+/* ==========================================================================
+   Subsystem Grid
+   ========================================================================== */
+
+.pb-subsystem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.pb-subsystem-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pb-subsystem-btn:hover {
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(14, 165, 233, 0.3);
+  transform: translateY(-2px);
+}
+
+.pb-subsystem-btn.active {
+  background: rgba(14, 165, 233, 0.2);
+  border-color: var(--cyber-blue, #00f2fe);
+  box-shadow: 0 0 15px rgba(14, 165, 233, 0.15);
+}
+
+.pb-subsystem-icon {
+  font-size: 1.5rem;
+}
+
+.pb-subsystem-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ==========================================================================
+   OEM Search
+   ========================================================================== */
+
+.pb-oem-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pb-oem-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 25px;
+  padding: 8px 20px;
+}
+
+.pb-search-icon {
+  color: #64748b;
+  font-size: 1rem;
+}
+
+.pb-oem-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  padding: 8px 0;
+}
+
+.pb-oem-input::placeholder {
+  color: #64748b;
+}
+
+.pb-filter-toggle {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 8px;
+  transition: color 0.3s ease;
+}
+
+.pb-filter-toggle:hover {
+  color: var(--cyber-blue, #00f2fe);
+}
+
+/* ==========================================================================
+   Filters Panel
+   ========================================================================== */
+
+.pb-filters-panel {
+  background: rgba(11, 19, 41, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.pb-filter-group {
+  margin-bottom: 16px;
+}
+
+.pb-filter-group:last-child {
+  margin-bottom: 0;
+}
+
+.pb-filter-group label {
+  display: block;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pb-condition-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pb-condition-btn {
+  padding: 6px 14px;
+  border: 1px solid;
+  border-radius: 20px;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pb-condition-btn:hover {
+  opacity: 0.8;
+}
+
+.pb-condition-btn.active {
+  color: white;
+  font-weight: 600;
+}
+
+.pb-price-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pb-price-range input {
+  width: 100px;
+  padding: 8px 12px;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: white;
+  outline: none;
+}
+
+.pb-price-range span {
+  color: #64748b;
+}
+
+/* ==========================================================================
+   Results List
+   ========================================================================== */
+
+.pb-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pb-no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: #64748b;
+  font-size: 1.1rem;
+}
+
+.pb-listing-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.3s ease;
+}
+
+.pb-listing-card:hover {
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(14, 165, 233, 0.2);
+  transform: translateX(4px);
+}
+
+.pb-listing-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(11, 19, 41, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pb-listing-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pb-listing-placeholder {
+  font-size: 2rem;
+}
+
+.pb-listing-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pb-listing-info h4 {
+  color: #ffffff;
+  font-size: 1rem;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pb-listing-condition {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.pb-condition-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.pb-listing-seller {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.pb-listing-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pb-price-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.pb-price-badge {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pb-price-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pb-action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(30, 41, 59, 0.6);
+  color: #94a3b8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.pb-action-btn:hover {
+  background: rgba(14, 165, 233, 0.2);
+  border-color: var(--cyber-blue, #00f2fe);
+  color: var(--cyber-blue, #00f2fe);
+}
+
+.pb-action-btn.cart:hover {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: #22c55e;
+  color: #22c55e;
+}

@@ -1,0 +1,698 @@
+/**
+ * @fileoverview TUNCAR.TN Guarantee System Styles
+ * 
+ * 14-day guarantee flow with timeline tracking.
+ * 
+ * @version 2.0.0
+ */
+
+/* ==========================================================================
+   Container
+   ========================================================================== */
+
+.gs-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  min-height: 600px;
+}
+
+.gs-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gs-header-icon {
+  font-size: 1.8rem;
+  color: var(--cyber-blue, #00f2fe);
+}
+
+.gs-header h1 {
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+.gs-content {
+  min-height: 400px;
+}
+
+/* ==========================================================================
+   Overview
+   ========================================================================== */
+
+.gs-overview {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.gs-shield-icon {
+  font-size: 4rem;
+  color: var(--cyber-blue, #00f2fe);
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 20px rgba(14, 165, 233, 0.3));
+}
+
+.gs-overview h2 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.gs-overview > p {
+  color: #94a3b8;
+  margin-bottom: 30px;
+}
+
+.gs-order-card {
+  background: rgba(11, 19, 41, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.gs-order-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cyber-blue, #00f2fe);
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gs-order-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  color: #e2e8f0;
+}
+
+.gs-order-item strong {
+  color: #ffffff;
+}
+
+.gs-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.gs-countdown.urgent {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.gs-countdown svg {
+  font-size: 2rem;
+  color: #22c55e;
+}
+
+.gs-countdown.urgent svg {
+  color: #ef4444;
+}
+
+.gs-countdown-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #22c55e;
+  display: block;
+}
+
+.gs-countdown.urgent .gs-countdown-number {
+  color: #ef4444;
+}
+
+.gs-countdown-label {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.gs-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 14px;
+  background: var(--cyber-blue, #00f2fe);
+  border: none;
+  border-radius: 12px;
+  color: #0b1329;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gs-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.3);
+}
+
+/* ==========================================================================
+   Video Upload
+   ========================================================================== */
+
+.gs-video-upload {
+  text-align: center;
+}
+
+.gs-video-upload h2 {
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.gs-video-upload > p {
+  color: #94a3b8;
+  margin-bottom: 24px;
+}
+
+.gs-requirements {
+  background: rgba(11, 19, 41, 0.6);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.gs-requirements h4 {
+  color: #e2e8f0;
+  margin-bottom: 12px;
+}
+
+.gs-requirements ul {
+  list-style: none;
+}
+
+.gs-requirements li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+  padding: 6px 0;
+  font-size: 0.9rem;
+}
+
+.gs-requirements li svg {
+  color: #22c55e;
+  flex-shrink: 0;
+}
+
+.gs-upload-area {
+  background: rgba(30, 41, 59, 0.4);
+  border: 2px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 24px;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gs-upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #64748b;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.gs-upload-label:hover {
+  color: var(--cyber-blue, #00f2fe);
+}
+
+.gs-upload-label svg {
+  font-size: 2.5rem;
+}
+
+.gs-upload-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.gs-progress-ring {
+  width: 100px;
+  height: 100px;
+  position: relative;
+}
+
+.gs-progress-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.gs-progress-ring span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--cyber-blue, #00f2fe);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   Questionnaire
+   ========================================================================== */
+
+.gs-questionnaire {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.gs-questionnaire h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.gs-question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.gs-question-item {
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.gs-question-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.gs-question-header svg {
+  color: var(--cyber-blue, #00f2fe);
+  font-size: 1.1rem;
+}
+
+.gs-question-header span {
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.gs-question-options {
+  display: flex;
+  gap: 10px;
+}
+
+.gs-question-options button {
+  flex: 1;
+  padding: 10px;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.gs-question-options button:hover {
+  background: rgba(14, 165, 233, 0.1);
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+.gs-question-options button.selected.yes {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+.gs-question-options button.selected.no {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.gs-question-detail {
+  width: 100%;
+  margin-top: 12px;
+  background: rgba(11, 19, 41, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: white;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+  outline: none;
+}
+
+.gs-question-detail:focus {
+  border-color: var(--cyber-blue, #00f2fe);
+}
+
+.gs-comments {
+  width: 100%;
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: white;
+  padding: 16px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  outline: none;
+  margin-bottom: 24px;
+}
+
+.gs-comments:focus {
+  border-color: var(--cyber-blue, #00f2fe);
+}
+
+.gs-nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gs-nav-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gs-nav-btn.secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #94a3b8;
+}
+
+.gs-nav-btn.primary {
+  background: var(--cyber-blue, #00f2fe);
+  border: none;
+  color: #0b1329;
+}
+
+/* ==========================================================================
+   OEM Verification
+   ========================================================================== */
+
+.gs-oem-verify {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.gs-oem-verify h2 {
+  margin-bottom: 8px;
+}
+
+.gs-oem-verify > p {
+  color: #94a3b8;
+  margin-bottom: 30px;
+}
+
+.gs-oem-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.gs-oem-countdown svg {
+  font-size: 2rem;
+  color: #f59e0b;
+}
+
+.gs-oem-deadline-label {
+  display: block;
+  color: #f59e0b;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.gs-oem-deadline-time {
+  display: block;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.gs-oem-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gs-oem-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.gs-oem-btn.confirm {
+  background: rgba(34, 197, 94, 0.2);
+  border: 2px solid #22c55e;
+  color: #22c55e;
+}
+
+.gs-oem-btn.confirm:hover {
+  background: rgba(34, 197, 94, 0.3);
+  transform: translateY(-2px);
+}
+
+.gs-oem-btn.reject {
+  background: rgba(239, 68, 68, 0.2);
+  border: 2px solid #ef4444;
+  color: #ef4444;
+}
+
+.gs-oem-btn.reject:hover {
+  background: rgba(239, 68, 68, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Timeline
+   ========================================================================== */
+
+.gs-timeline {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.gs-timeline h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.gs-timeline-track {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: 0 20px;
+  margin-bottom: 40px;
+}
+
+.gs-timeline-track::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  right: 40px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 0;
+}
+
+.gs-timeline-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.gs-timeline-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(30, 41, 59, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.gs-timeline-node.completed .gs-timeline-dot {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+.gs-timeline-node.current .gs-timeline-dot {
+  background: var(--cyber-blue, #00f2fe);
+  border-color: var(--cyber-blue, #00f2fe);
+  color: #0b1329;
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+}
+
+.gs-timeline-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  text-align: center;
+  max-width: 80px;
+}
+
+.gs-timeline-node.completed .gs-timeline-label {
+  color: #22c55e;
+}
+
+.gs-timeline-node.current .gs-timeline-label {
+  color: var(--cyber-blue, #00f2fe);
+  font-weight: 600;
+}
+
+.gs-timeline-pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--cyber-blue, #00f2fe);
+  z-index: -1;
+}
+
+.gs-timeline-details {
+  background: rgba(11, 19, 41, 0.6);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.gs-timeline-details h4 {
+  color: #e2e8f0;
+  margin-bottom: 16px;
+}
+
+.gs-timeline-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gs-timeline-entry:last-child {
+  border-bottom: none;
+}
+
+.gs-timeline-time {
+  color: #64748b;
+  font-size: 0.8rem;
+  font-family: monospace;
+  min-width: 80px;
+}
+
+.gs-timeline-event {
+  flex: 1;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+}
+
+.gs-timeline-actor {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.gs-timeline-actor.buyer {
+  background: rgba(14, 165, 233, 0.1);
+  color: var(--cyber-blue, #00f2fe);
+}
+
+.gs-timeline-actor.system {
+  background: rgba(100, 116, 139, 0.1);
+  color: #64748b;
+}
+
+.gs-timeline-actor.admin {
+  background: rgba(168, 85, 247, 0.1);
+  color: #a855f7;
+}
+
+.gs-resolution {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.gs-resolution.accepted {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.gs-resolution.rejected {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.gs-resolution svg {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.gs-resolution h3 {
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.gs-resolution p {
+  color: #94a3b8;
+}
